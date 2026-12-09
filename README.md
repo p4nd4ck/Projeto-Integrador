@@ -1,115 +1,67 @@
 # Sistema de Gestão de Dívidas
 
-Este projeto é um sistema simples de gestão de dívidas de clientes, desenvolvido em Java. O sistema permite cadastrar clientes, adicionar dívidas, quitar dívidas, consultar e excluir clientes, além de gerar um extrato com o histórico de compras e pagamentos.
+Projeto integrador acadêmico desenvolvido em Java, com persistência em MySQL. O sistema roda no terminal e permite cadastrar e consultar clientes, consultar produtos, registrar compras/dívidas, quitar dívidas, excluir clientes e emitir o extrato do cliente.
 
-## 📌 Funcionalidades
+## Funcionalidades
 
-1. **Cadastrar Cliente**: Permite o cadastro de um novo cliente com nome, contato, endereço, CPF, RG e data de nascimento.
-2. **Consultar Cliente**: Busca um cliente pelo nome e exibe suas informações.
-3. **Adicionar Dívida**: Adiciona uma nova dívida para um cliente, incluindo o nome do produto, valor e data.
-4. **Quitar Dívida**: Permite que o cliente faça um pagamento parcial ou total da dívida, registrando a data da quitação.
-5. **Excluir Cliente**: Remove um cliente do sistema.
-6. **Extrato do Cliente**: Exibe o histórico de dívidas e pagamentos de um cliente.
-7. **Sair**: Finaliza a execução do programa.
+1. **Cadastrar cliente** — nome, contato, endereço, CPF, RG e data de nascimento.
+2. **Consultar cliente** — busca pelo nome e exibição das informações.
+3. **Consultar produtos** — lista os produtos cadastrados no banco.
+4. **Adicionar compra** — registra uma dívida associada a um cliente e a um produto.
+5. **Quitar dívida** — registra pagamento parcial ou total.
+6. **Excluir cliente** — remove o cliente do sistema.
+7. **Extrato do cliente** — histórico de dívidas e pagamentos.
 
-## 📂 Estrutura do Projeto
+## Estrutura
 
-O projeto é composto pelos seguintes arquivos:
-
-- **App.java**: Contém a classe principal que gerencia a interação com o usuário.
-- **Cliente.java**: Representa um cliente e suas informações, incluindo dívidas e pagamentos.
-- **Produto.java**: Representa um produto comprado pelo cliente.
-
-## 🚀 Como Executar o Projeto
-
-### **Pré-requisitos**
-
-- Java instalado na máquina (versão 8 ou superior).
-
-### **Passos para Execução**
-
-1. Clone o repositório ou baixe os arquivos.
-2. Compile os arquivos Java:
-   ```sh
-   javac App.java Cliente.java Produto.java
-   ```
-3. Execute o programa:
-   ```sh
-   java App
-   ```
-
-## 🌉 Estrutura das Classes
-
-### **Classe App** (Gerenciamento do sistema)
-- Contém um loop para interação com o usuário.
-- Permite a execução das funcionalidades do sistema.
-
-### **Classe Cliente** (Modelo de cliente)
-- Armazena informações pessoais e dívidas do cliente.
-- Possui listas de produtos adquiridos, datas das dívidas e valores quitados.
-
-### **Classe Produto** (Modelo de produto)
-- Contém informações sobre os produtos comprados, como nome e valor.
-
-## 🔧 Melhorias Futuras
-- Implementar persistência de dados (salvar informações em arquivos ou banco de dados).
-- Criar uma interface gráfica para facilitar a interação com o usuário.
-- Implementar autenticação para garantir mais segurança no acesso ao sistema.
-
-## 📖 Referência
-- Documentação oficial do Java
-- Tutoriais de boas práticas de programação
-
-## 🛠 Stack Utilizada
-- **Java** - Linguagem principal do projeto.
-
-## 📸 Screenshots
-*(Em desenvolvimento - Aqui podem ser adicionadas capturas de tela do sistema rodando no terminal.)*
-## 📒 Roadmap
-
-- **Versão 1.0:** Funcionalidades básicas de cadastro e gestão de dívidas.
-- **Versão 2.0:** Implementação de persistência de dados e melhorias na interface.
-- **Versão 3.0:** Versão com interface gráfica e suporte a múltiplos usuários.
-- **Versão 3.0:** Versão com interface gráfica e suporte a múltiplos usuários.
-
-## 📋 Uso/Exemplos
-### **Exemplo de Cadastro de Cliente**
-```
-Nome do Cliente: João Silva
-Número para Contato: (11) 98765-4321
-Endereço: Rua das Flores, 123
-CPF: 123.456.789-00
-RG: 12.345.678-9
-Data de Nascimento: 15/08/1990
-Cliente cadastrado com sucesso!
+```text
+PI/
+├── lib/
+│   └── mysql-connector-j-9.2.0.jar
+├── scripts/
+│   └── Projeto Integrador.session.sql   # Criação do banco e produtos iniciais
+└── src/
+    ├── App.java                        # Menu principal (terminal)
+    ├── dao/                            # Acesso ao MySQL (JDBC)
+    ├── model/                          # Cliente, Divida, Produto, Quitacao
+    └── service/                        # Regras e interação com o usuário
 ```
 
-### **Exemplo de Adicionar Dívida**
+## Como executar
+
+Pré-requisitos:
+
+- JDK 17 ou superior (o código usa sintaxe de `switch` com setas).
+- MySQL Server em execução local.
+
+Passos:
+
+1. Crie o banco executando o script `PI/scripts/Projeto Integrador.session.sql` no MySQL. Atenção: o script apaga e recria o banco `gestao_dividas`.
+2. Confira as credenciais de conexão em `PI/src/dao/AbstractDAO.java` e ajuste para o seu MySQL local. Não publique credenciais reais.
+3. Compile e execute a partir da pasta `PI`:
+
+```bash
+cd PI
+javac -cp lib/mysql-connector-j-9.2.0.jar -d bin src/App.java src/dao/*.java src/model/*.java src/service/*.java
+java -cp "bin;lib/mysql-connector-j-9.2.0.jar" App
 ```
-Nome do Cliente: João Silva
-Nome do Produto: Televisão
-Valor do Produto: 1500.00
-Data da Dívida: 01/02/2024
-Dívida adicionada com sucesso!
-```
 
-## 🛠 Contribuindo
-Pull requests são bem-vindos. Para mudanças importantes, abra uma issue primeiro para discutir o que você gostaria de alterar.
+No Linux/macOS, troque o `;` do classpath por `:`.
 
-## ⚖️ Licença
-MIT License
+## Melhorias futuras
 
-## 📞 Suporte
-Para suporte, entre em contato via [email ou GitHub].
+- Interface gráfica.
+- Autenticação de usuários.
+- Validação mais completa dos dados de entrada.
 
-## 👤 Autores
-Desenvolvido por 
-- Aline Fabiana de Almeida Mantovani Cipolla RA - 24001670,
-- Everson Bustillos Calizaya RA - 1012023200005,
-- Lucas Henrique Bastos Martins - RA - 24001926,
-- Luciana Correa Ferreira RA - 24001090,
-- Vitor Emanuel de 
-Souza RA - 24002012.
+## Autores
 
----
+- Aline Fabiana de Almeida Mantovani Cipolla
+- Everson Bustillos Calizaya
+- Lucas Henrique Bastos Martins
+- Luciana Correa Ferreira
+- Vitor Emanuel de Souza
 
+## Licença
+
+MIT License.
