@@ -22,7 +22,7 @@
             "request": "launch",
             "mainClass": "App",
             "classpath": [
-                "lib/mysql-connector-java-9.2.0.jar"
+                "lib/mysql-connector-j-9.2.0.jar"
             ]
         }
     ]
